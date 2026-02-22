@@ -1,0 +1,523 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 莫兰迪多巴胺粉白色调 */
+    --primary-pink: #f5c2c7;        /* 莫兰迪粉 */
+    --primary-rose: #f8d7da;        /* 淡玫瑰粉 */
+    --accent-pink: #ffb3ba;         /* 多巴胺粉 */
+    --soft-white: #fff5f5;          /* 柔白色 */
+    --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 30%, #ffeef0 60%, #fff5f5 100%);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 192, 203, 0.3);
+    --text-color: #5a4a4a;          /* 柔和的深灰 */
+    --text-light: #8b7d7d;          /* 浅灰文字 */
+    --shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.2);
+    --shadow-soft: 0 4px 20px 0 rgba(255, 192, 203, 0.15);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 添加柔和的背景装饰 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 192, 203, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 218, 225, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Glassmorphism 效果 */
+.glass-effect {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+}
+
+/* 治愈文案容器 */
+.healing-quote-container {
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.healing-quote {
+    padding: 20px 30px;
+    display: inline-block;
+    max-width: 90%;
+    animation: fadeIn 1s ease-in;
+}
+
+.healing-quote p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-color);
+    text-shadow: 0 1px 3px rgba(255, 192, 203, 0.3);
+}
+
+/* 主容器 */
+.main-container {
+    padding: 0 20px 100px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 页面切换 */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 消息容器 */
+.message-container {
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 400;
+}
+
+/* 输入区域 */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#message-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    color: var(--text-color);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 192, 203, 0.3);
+}
+
+#message-input::placeholder {
+    color: var(--text-light);
+}
+
+#message-input:focus {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: var(--accent-pink);
+    transform: scale(1.02);
+    box-shadow: var(--shadow-soft);
+}
+
+.send-button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, var(--accent-pink), var(--primary-pink));
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.send-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 182, 193, 0.4);
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+}
+
+.send-button:active {
+    transform: translateY(0);
+}
+
+/* 消息列表 */
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.messages-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.messages-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.message-item {
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    animation: slideIn 0.3s ease-out;
+    transition: transform 0.2s ease;
+    border: 1px solid rgba(255, 192, 203, 0.2);
+}
+
+.message-item:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.message-item.latest {
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.3), rgba(255, 218, 225, 0.3));
+    border: 1px solid rgba(255, 182, 193, 0.4);
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.message-author {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+.message-delete-btn {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+}
+
+.message-delete-btn:hover {
+    opacity: 1;
+    background: rgba(255, 192, 203, 0.2);
+    transform: scale(1.1);
+}
+
+.message-content {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.message-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.message-time {
+    font-size: 12px;
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+.message-like-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid rgba(255, 192, 203, 0.3);
+    border-radius: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.message-like-btn:hover {
+    background: rgba(255, 192, 203, 0.15);
+    border-color: var(--accent-pink);
+    transform: scale(1.05);
+}
+
+.message-like-btn.liked {
+    background: rgba(255, 192, 203, 0.2);
+    border-color: var(--accent-pink);
+}
+
+.message-like-btn.liked .heart-icon {
+    animation: heartBeat 0.3s ease;
+}
+
+.heart-icon {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.message-like-btn:hover .heart-icon {
+    transform: scale(1.2);
+}
+
+.like-count {
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 16px;
+    text-align: center;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.3);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 花园容器 */
+.garden-container {
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    min-height: 400px;
+}
+
+.sunshine-indicator {
+    font-size: 20px;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+#sunshine-value {
+    font-weight: 600;
+    color: var(--accent-pink);
+}
+
+.flower-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    position: relative;
+}
+
+#flower-svg {
+    transition: all 0.5s ease;
+    filter: drop-shadow(0 4px 20px rgba(255, 192, 203, 0.4));
+}
+
+/* 花朵生长阶段样式 */
+.flower-seed {
+    opacity: 0.5;
+    transform: scale(0.3);
+}
+
+.flower-sprout {
+    opacity: 0.7;
+    transform: scale(0.6);
+}
+
+.flower-bloom {
+    opacity: 1;
+    transform: scale(1);
+    animation: bloom 2s ease-in-out infinite;
+}
+
+@keyframes bloom {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* 蝴蝶粒子效果 */
+.butterfly-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.butterfly {
+    position: absolute;
+    font-size: 20px;
+    animation: butterflyFly 8s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes butterflyFly {
+    0% {
+        transform: translate(0, 100%) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate(100vw, -100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 底部导航栏 */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    border-top: 1px solid var(--glass-border);
+}
+
+.bottom-nav.pulse-active {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 -4px 20px rgba(255, 192, 203, 0.3);
+    }
+    50% {
+        box-shadow: 0 -8px 40px rgba(255, 182, 193, 0.6), 0 -4px 20px rgba(255, 218, 225, 0.4);
+    }
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 16px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.nav-btn.active {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--accent-pink);
+}
+
+.nav-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.typing-indicator {
+    font-size: 12px;
+    opacity: 0.6;
+    min-width: 100px;
+    text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 0 15px 100px;
+    }
+    
+    .message-container {
+        padding: 20px;
+    }
+    
+    .input-section {
+        flex-direction: column;
+    }
+    
+    .send-button {
+        width: 100%;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--text-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
